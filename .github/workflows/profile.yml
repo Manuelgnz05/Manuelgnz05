@@ -21,8 +21,9 @@ jobs:
             name: palcole
           - repo: Manuelgnz05/portfolioWeb
             name: portfolio
+            base: portfolioWeb/
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - name: Capture the public homepage locally
@@ -34,8 +35,8 @@ jobs:
           cd site
           if test -f package-lock.json; then npm ci; else npm install; fi
           npm run dev -- --host 127.0.0.1 &
-          curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:4321/ -o /tmp/home.html
-          google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,900 --virtual-time-budget=7000 --screenshot="$GITHUB_WORKSPACE/${{ matrix.name }}.png" http://127.0.0.1:4321/
+          curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:4321/${{ matrix.base }} -o /tmp/home.html
+          google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,900 --virtual-time-budget=7000 --screenshot="$GITHUB_WORKSPACE/${{ matrix.name }}.png" http://127.0.0.1:4321/${{ matrix.base }}
       - uses: actions/upload-artifact@v4
         with:
           name: preview-${{ matrix.name }}
@@ -50,7 +51,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
       - run: node metrics.mjs
