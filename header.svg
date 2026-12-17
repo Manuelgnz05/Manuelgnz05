@@ -2,14 +2,17 @@
 <title>Manuel Gonz&#225;lez Caballero &#8226; Full-stack developer</title>
 <defs><linearGradient id="bg"><stop stop-color="#081328"/><stop offset="1" stop-color="#123973"/></linearGradient><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#67f5e1"/><stop offset="1" stop-color="#608cff"/></linearGradient></defs>
 <style>
-.type{animation:write 3s steps(30) both}
-@keyframes write{from{width:0}to{width:420px}}
-@media(prefers-reduced-motion:reduce){.type{animation:none}}
+.type{animation:write 12s steps(32) infinite;width:0}.b{animation-delay:4s}.c{animation-delay:8s}
+@keyframes write{0%,33.33%,100%{width:0}16%,29%{width:430px}}
+@media(prefers-reduced-motion:reduce){.type{animation:none;width:430px}.b,.c{display:none}}
 </style>
 <rect width="1000" height="234" fill="url(#bg)" rx="20"/>
 <g fill="none" stroke="url(#ice)"><path opacity="0.15" d="M610 234 Q740 128 1000 166"/><path opacity="0.185" d="M617 234 Q752 121 1000 157"/><path opacity="0.22" d="M624 234 Q764 114 1000 148"/><path opacity="0.255" d="M631 234 Q776 107 1000 139"/><path opacity="0.29000000000000004" d="M638 234 Q788 100 1000 130"/><path opacity="0.325" d="M645 234 Q800 93 1000 121"/><path opacity="0.36" d="M652 234 Q812 86 1000 112"/><path opacity="0.395" d="M659 234 Q824 79 1000 103"/><path opacity="0.43000000000000005" d="M666 234 Q836 72 1000 94"/><path opacity="0.4650000000000001" d="M673 234 Q848 65 1000 85"/><path opacity="0.5" d="M680 234 Q860 58 1000 76"/><path opacity="0.535" d="M687 234 Q872 51 1000 67"/><path opacity="0.5700000000000001" d="M694 234 Q884 44 1000 58"/><path opacity="0.6050000000000001" d="M701 234 Q896 37 1000 49"/><path opacity="0.64" d="M708 234 Q908 30 1000 40"/><path opacity="0.675" d="M715 234 Q920 23 1000 31"/><path opacity="0.7100000000000001" d="M722 234 Q932 16 1000 22"/><path opacity="0.7450000000000001" d="M729 234 Q944 9 1000 13"/></g>
 <g font-family="monospace" fill="#70efdf" font-size="18"><text x="50" y="58" letter-spacing="3">FULL-STACK DEVELOPER</text>
 <text x="47" y="126" font-family="Arial,sans-serif" font-weight="700" font-size="48" fill="white">Manuel Gonz&#225;lez Caballero</text>
-<text x="50" y="182">&gt;</text><svg x="76" y="156" width="420" height="40" class="type" overflow="hidden"><text y="26" fill="#b9dafe" font-size="21">Java &#183; Spring Boot &#183; React_</text></svg></g>
+<text x="50" y="182">&gt;</text><svg x="76" y="156" width="430" height="40" class="type a" overflow="hidden"><text y="26" fill="#b9dafe" font-size="21">Java + Spring Boot_</text></svg>
+<svg x="76" y="156" width="430" height="40" class="type b" overflow="hidden"><text y="26" fill="#b9dafe" font-size="21">Astro + React + TypeScript_</text></svg>
+<svg x="76" y="156" width="430" height="40" class="type c" overflow="hidden"><text y="26" fill="#b9dafe" font-size="21">Docker + Azure + GitHub Actions_</text></svg></g>
 <path d="M811 78l-34 34 34 34m82-68 34 34-34 34m-25-91-32 114" fill="none" stroke="#adfff4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
+
