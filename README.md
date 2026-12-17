@@ -1,4 +1,4 @@
-<img width="100%" src="https://raw.githubusercontent.com/Manuelgnz05/Manuelgnz05/main/header.svg?v=3" alt="Manuel Gonz&#225;lez Caballero &#8212; Full-stack developer in Spain">
+<img width="100%" src="https://raw.githubusercontent.com/Manuelgnz05/Manuelgnz05/e308da1745031cda4abfb2903106c49fba9160be/header.svg" alt="Manuel Gonz&#225;lez Caballero &#8212; Full-stack developer in Spain">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/manuel-gonz%C3%A1lez-caballero/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
