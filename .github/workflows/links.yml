@@ -1,0 +1,26 @@
+name: Links
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 9 * * 2'
+  push:
+    branches: [main]
+    paths: ['README*.md', '.github/workflows/links.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 2 --timeout 25
+            --exclude 'linkedin\.com|komarev\.com'
+            README.md README.es.md
+          fail: true
+          token: ${{ github.token }}

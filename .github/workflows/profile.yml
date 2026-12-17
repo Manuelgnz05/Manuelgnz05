@@ -2,15 +2,16 @@ name: Profile
 on:
   schedule:
     - cron: '23 5 * * *'
+    - cron: '41 7 * * 1'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['metrics.mjs', '.github/workflows/profile.yml']
+    paths: ['metrics.mjs', 'README.md', 'README.es.md', '.github/workflows/profile.yml']
 permissions: {}
 concurrency: profile-assets
 jobs:
   previews:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' || github.event.schedule == '41 7 * * 1'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     strategy:
@@ -67,7 +68,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add stats.svg activity.svg
+          git add stats.svg activity.svg month.svg README.md README.es.md
           if test -d previews; then git add previews/palcole.png previews/portfolio.png; fi
           git diff --cached --quiet && exit 0
           git commit -m 'chore: refresh profile assets'
