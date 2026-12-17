@@ -113,7 +113,27 @@ En PalCole usamos JWT para autenticar a los usuarios. El comprador confirma la r
 [![Links](https://github.com/Manuelgnz05/Manuelgnz05/actions/workflows/links.yml/badge.svg)](https://github.com/Manuelgnz05/Manuelgnz05/actions/workflows/links.yml)
 
 <!-- feed -->
-[Proyectos recientes](https://github.com/Manuelgnz05?tab=repositories) · [Pull requests](https://github.com/pulls?q=is%3Apr+author%3AManuelgnz05) · [Releases](https://github.com/Student-Pocket-Loop/palcole-backend/releases)
+
+![30 days / 30 días](./month.svg)
+
+### Proyectos actualizados
+
+- 2026-12-17 · [Manuelgnz05/PokePractica-Docker](https://github.com/Manuelgnz05/PokePractica-Docker)
+- 2026-12-15 · [Manuelgnz05/documentos-TFG](https://github.com/Manuelgnz05/documentos-TFG)
+- 2026-12-14 · [Student-Pocket-Loop/palcole-astro](https://github.com/Student-Pocket-Loop/palcole-astro)
+
+### Últimas versiones
+
+- 2026-12-14 · [Student-Pocket-Loop/palcole-astro](https://github.com/Student-Pocket-Loop/palcole-astro/releases/tag/v1.0.0)
+- 2026-12-14 · [Student-Pocket-Loop/palcole-backend](https://github.com/Student-Pocket-Loop/palcole-backend/releases/tag/v2.1.0)
+- 2026-12-14 · [Student-Pocket-Loop/palcole-react](https://github.com/Student-Pocket-Loop/palcole-react/releases/tag/v2.0.1)
+
+### Pull requests
+
+- 2026-12-14 · [Student-Pocket-Loop/palcole-astro #33](https://github.com/Student-Pocket-Loop/palcole-astro/pull/33)
+- 2026-12-14 · [Student-Pocket-Loop/palcole-backend #40](https://github.com/Student-Pocket-Loop/palcole-backend/pull/40)
+- 2026-12-14 · [Student-Pocket-Loop/palcole-astro #32](https://github.com/Student-Pocket-Loop/palcole-astro/pull/32)
+
 <!-- /feed -->
 
 ![Actividad anual y distribución de lenguajes por tamaño del código](./stats.svg)
