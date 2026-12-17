@@ -1,25 +1,28 @@
-import {writeFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 
 const query = `query($after:String){
   user(login:"Manuelgnz05"){
+    pullRequests(first:3,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{number url updatedAt repository{nameWithOwner isPrivate}}}
     contributionsCollection{
       totalCommitContributions totalPullRequestContributions totalIssueContributions
       contributionCalendar{totalContributions weeks{contributionDays{weekday contributionCount date}}}
     }
     repositories(first:50, after:$after, privacy:PUBLIC, ownerAffiliations:[OWNER], isFork:false){
       pageInfo{endCursor hasNextPage}
-      nodes{languages(first:50,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}
+      nodes{nameWithOwner pushedAt url releases(first:3){nodes{url publishedAt isDraft}} languages(first:50,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}
     }
   }
 }`;
 const bytes = new Map();
-let after=null, stats;
+const projects=[];let prs=[];let after=null, stats;
 do {
   const args=["api","graphql","-f","query="+query];
   if(after) args.push("-f","after="+after);
   const {data:{user}}=JSON.parse(execFileSync("gh",args,{encoding:"utf8",maxBuffer:5000000}));
   stats=user.contributionsCollection;
+  projects.push(...user.repositories.nodes);
+  prs=user.pullRequests.nodes.filter(p=>!p.repository.isPrivate);
   for(const repo of user.repositories.nodes) for(const {node,size} of repo.languages.edges)
     bytes.set(node.name,(bytes.get(node.name)||0)+size);
   const p=user.repositories.pageInfo;
@@ -67,3 +70,36 @@ cal.weeks.forEach(({contributionDays:days},i)=>{
 grid+='<g class="snake">';
 for(let i=0;i<8;i++)grid+=`<g><circle r="${4+i*.6}" fill="${i===7?"#ffbb44":"#3473e8"}" opacity="${.3+i*.1}"/>${i===7?'<circle cx="3" cy="-3" r="1.7"/><circle cx="3" cy="3" r="1.7"/>':''}<animateMotion dur="22s" begin="-${i*.075}s" rotate="auto" repeatCount="indefinite" path="M${path.join(" L")}"/></g>`;
 save("activity",210,grid+"</g>");
+
+const days=cal.weeks.flatMap(w=>w.contributionDays);
+let streak=0,longest=0;
+for(const d of days){
+  streak=d.contributionCount?streak+1:0;
+  longest=Math.max(streak,longest);
+}
+const month=days.slice(-30), peak=Math.max(1,...month.map(d=>d.contributionCount));
+let bars=label(30,40,"30 days / 30 días",22)+label(375,40,"Streak / Racha: "+streak,20)+label(675,40,"Best / Récord (12m): "+longest,20);
+month.forEach((d,i)=>{
+  const h=100*d.contributionCount/peak;
+  bars+=rect(32+i*31.4,184-h,21,h+3,h?"#0ca593":"#7493b6",2);
+  if(h) bars+=label(32+i*31.4,176-h,d.contributionCount,14);
+});
+save("month",228,bars+label(32,212,month[0].date,15)+label(865,212,last,15));
+const api=path=>JSON.parse(execFileSync("gh",["api",path],{encoding:"utf8"}));
+for(const part of ["astro","backend","react","despliegue"]){
+  const name="Student-Pocket-Loop/palcole-"+part;
+  const r=api("repos/"+name);
+  if(r.private)continue;
+  const nodes=api("repos/"+name+"/releases?per_page=3").filter(x=>!x.draft).map(x=>({url:x.html_url,publishedAt:x.published_at}));
+  projects.push({nameWithOwner:name,pushedAt:r.pushed_at,url:r.html_url,releases:{nodes}});
+}
+const releases=projects.flatMap(r=>r.releases.nodes.filter(x=>!x.isDraft&&x.publishedAt).map(x=>[x.publishedAt,r.nameWithOwner,x.url]));
+const recent=projects.filter(r=>r.pushedAt&&r.nameWithOwner!=="Manuelgnz05/Manuelgnz05").map(r=>[r.pushedAt,r.nameWithOwner,r.url]);
+const pulls=prs.map(p=>[p.updatedAt,p.repository.nameWithOwner+" #"+p.number,p.url]);
+for(const file of ["README.md","README.es.md"]){
+  const es=file.includes(".es.");
+  const list=a=>a.sort((a,b)=>b[0].localeCompare(a[0])).slice(0,3).map(([date,name,url])=>"- "+date.slice(0,10)+" · ["+name+"]("+encodeURI(url).replaceAll(")","%29")+")").join("\n")||(es?"Sin publicaciones públicas.":"No public entries.");
+  const block=["<!-- feed -->","![30 days / 30 días](./month.svg)",es?"### Proyectos actualizados":"### Recently updated",list(recent),es?"### Últimas versiones":"### Latest releases",list(releases),"### Pull requests",list(pulls),"<!-- /feed -->"].join("\n\n");
+  const old=readFileSync(file,"utf8");
+  writeFileSync(file,old.replace(/<!-- feed -->[\s\S]*?<!-- \/feed -->/,()=>block));
+}
