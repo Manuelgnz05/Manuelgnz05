@@ -1,4 +1,4 @@
-<img width="100%" src="./header.svg" alt="Manuel Gonz&#225;lez Caballero &#8212; Full-stack developer in Spain">
+<img width="100%" src="https://raw.githubusercontent.com/Manuelgnz05/Manuelgnz05/main/header.svg?v=2" alt="Manuel Gonz&#225;lez Caballero &#8212; Full-stack developer in Spain">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/manuel-gonz%C3%A1lez-caballero/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
@@ -81,7 +81,7 @@ I plan to build a catalogue where developers can subscribe to third-party APIs a
 
 ![Contributions, commits, pull requests and issues in the past year, plus languages by code size](./stats.svg)
 
-![Animated contribution calendar for the past year](./activity.svg)
+![Animated contribution calendar for the past year](https://raw.githubusercontent.com/Manuelgnz05/Manuelgnz05/main/activity.svg?v=2)
 
 <sub>Activity covers the last 12 months. Language shares reflect code size in my public repositories, excluding forks. [Daily updates](https://github.com/Manuelgnz05/Manuelgnz05/actions/workflows/profile.yml)</sub>
 
