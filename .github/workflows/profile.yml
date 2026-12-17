@@ -1,0 +1,73 @@
+name: Profile
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['metrics.mjs', '.github/workflows/profile.yml']
+permissions: {}
+concurrency: profile-assets
+jobs:
+  previews:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: Student-Pocket-Loop/palcole-astro
+            name: palcole
+          - repo: Manuelgnz05/portfolioWeb
+            name: portfolio
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Capture the public homepage locally
+        env:
+          PUBLIC_API_URL: http://localhost:8080/api/v1
+          PUBLIC_AUTH_API_URL: http://localhost:8080/api/v1/auth
+        run: |
+          git clone --depth 1 https://github.com/${{ matrix.repo }}.git site
+          cd site
+          if test -f package-lock.json; then npm ci; else npm install; fi
+          npm run dev -- --host 127.0.0.1 &
+          curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:4321/ -o /tmp/home.html
+          google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,900 --virtual-time-budget=7000 --screenshot="$GITHUB_WORKSPACE/${{ matrix.name }}.png" http://127.0.0.1:4321/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.name }}
+          path: '${{ matrix.name }}.png'
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: previews
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: node metrics.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: needs.previews.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: preview-*
+          merge-multiple: true
+          path: previews
+      - name: Publish changed assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stats.svg activity.svg
+          if test -d previews; then git add previews/palcole.png previews/portfolio.png; fi
+          git diff --cached --quiet && exit 0
+          git commit -m 'chore: refresh profile assets'
+          git push origin HEAD:main
