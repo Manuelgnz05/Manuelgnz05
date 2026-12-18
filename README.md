@@ -118,9 +118,9 @@ In PalCole, JWT authenticates users. The buyer confirms receipt before posting a
 
 ### Recently updated
 
+- 2026-12-18 · [Manuelgnz05/portfolio-mgc](https://github.com/Manuelgnz05/portfolio-mgc)
+- 2026-12-18 · [Manuelgnz05/portfolioWeb](https://github.com/Manuelgnz05/portfolioWeb)
 - 2026-12-17 · [Manuelgnz05/PokePractica-Docker](https://github.com/Manuelgnz05/PokePractica-Docker)
-- 2026-12-15 · [Manuelgnz05/documentos-TFG](https://github.com/Manuelgnz05/documentos-TFG)
-- 2026-12-14 · [Student-Pocket-Loop/palcole-astro](https://github.com/Student-Pocket-Loop/palcole-astro)
 
 ### Latest releases
 
