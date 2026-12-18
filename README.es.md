@@ -41,15 +41,15 @@ Un compañero y yo creamos una plataforma de compraventa de material escolar. El
 </td>
 <td width="50%" valign="top">
 
-### [Portfolio personal](https://github.com/Manuelgnz05/portfolioWeb)
+### [Portfolio personal](https://github.com/Manuelgnz05/portfolio-mgc)
 
-[![Inicio del portfolio](./previews/portfolio.png)](https://manuelgnz05.github.io/portfolioWeb/)
+[![Inicio del portfolio](https://manuelgnz05.github.io/portfolio-mgc/portfolio-es.png)](https://manuelgnz05.github.io/portfolio-mgc/)
 
-Creé un portfolio de una sola página con temas claro y oscuro. Los proyectos se cargan desde archivos JSON, así puedo añadir trabajos sin cambiar el diseño.
+Desarrollé un portfolio bilingüe en Astro que selecciona proyectos de GitHub, guarda los resultados en caché y genera capturas en cada despliegue.
 
 **Astro · TypeScript · CSS**
 
-[Ver web](https://manuelgnz05.github.io/portfolioWeb/) · [Código](https://github.com/Manuelgnz05/portfolioWeb#readme)
+[Ver web](https://manuelgnz05.github.io/portfolio-mgc/) · [Código](https://github.com/Manuelgnz05/portfolio-mgc#readme)
 
 </td>
 </tr>
@@ -98,9 +98,9 @@ En PalCole usamos JWT para autenticar a los usuarios. El comprador confirma la r
 | Área | Tecnologías |
 | :--- | :--- |
 | **Lenguajes** | <img height="30" src="https://skillicons.dev/icons?i=java,js,ts" alt="Java, JavaScript, TypeScript, SQL"><br>Java, JavaScript, TypeScript, SQL |
-| **Frontend** | <img height="30" src="https://skillicons.dev/icons?i=html,css,astro,react,vite" alt="HTML, CSS, Astro, React, Vite"><br>HTML, CSS, Astro, React, Vite |
+| **Frontend** | <img height="30" src="https://skillicons.dev/icons?i=html,css,angular,astro,react,vite" alt="HTML, CSS, Angular, Astro, React, Vite"><br>HTML, CSS, Angular, Astro, React, Vite |
 | **Backend** | <img height="30" src="https://skillicons.dev/icons?i=spring,hibernate,maven" alt="Spring Boot, Hibernate, Maven"><br>Spring Boot, Hibernate, Maven |
-| **Bases de datos** | <img height="30" src="https://skillicons.dev/icons?i=mysql" alt="MySQL"><br>MySQL |
+| **Bases de datos** | <img height="30" src="https://skillicons.dev/icons?i=mysql,postgres,mongodb" alt="MySQL, PostgreSQL, MongoDB"><br>MySQL, PostgreSQL, MongoDB |
 | **Cloud & DevOps** | <img height="30" src="https://skillicons.dev/icons?i=docker,azure,githubactions" alt="Docker, Azure, GitHub Actions"><br>Docker, Azure, GitHub Actions |
 | **Herramientas** | <img height="30" src="https://skillicons.dev/icons?i=git,github,postman,figma,idea,vscode" alt="Git, GitHub, Postman, Figma, IntelliJ IDEA, VS Code"><br>Git, GitHub, Postman, Figma, IntelliJ IDEA, VS Code |
 | **Pruebas** | ![JUnit](https://img.shields.io/badge/JUnit-13775c?style=flat-square) ![Mockito](https://img.shields.io/badge/Mockito-215ea1?style=flat-square) ![JaCoCo](https://img.shields.io/badge/JaCoCo-6144a0?style=flat-square) |
