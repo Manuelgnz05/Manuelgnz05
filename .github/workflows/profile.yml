@@ -24,7 +24,7 @@ jobs:
             name: portfolio
             base: portfolioWeb/
     steps:
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Capture the public homepage locally
@@ -38,7 +38,7 @@ jobs:
           npm run dev -- --host 127.0.0.1 &
           curl --retry 30 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:4321/${{ matrix.base }} -o /tmp/home.html
           google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,900 --virtual-time-budget=7000 --screenshot="$GITHUB_WORKSPACE/${{ matrix.name }}.png" http://127.0.0.1:4321/${{ matrix.base }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: preview-${{ matrix.name }}
           path: '${{ matrix.name }}.png'
@@ -52,7 +52,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -60,7 +60,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - if: needs.previews.result == 'success'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: preview-*
           merge-multiple: true
